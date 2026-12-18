@@ -411,7 +411,7 @@ public interface I_PP_Order_Node
 	public int getDurationReal();
 
     /** Column name DurationRequired */
-    public static final String COLUMNNAME_DurationRequired = "DurationRequired";
+    public static final String COLUMNNAME_DurationRequired = "DurationRequiered";
 
 	/** Set Duration Required	  */
 	public void setDurationRequired (int DurationRequired);
@@ -706,7 +706,7 @@ public interface I_PP_Order_Node
 	public int getSetupTimeReal();
 
     /** Column name SetupTimeRequired */
-    public static final String COLUMNNAME_SetupTimeRequired = "SetupTimeRequired";
+    public static final String COLUMNNAME_SetupTimeRequired = "SetupTimeRequiered";
 
 	/** Set Setup Time Required	  */
 	public void setSetupTimeRequired (int SetupTimeRequired);
