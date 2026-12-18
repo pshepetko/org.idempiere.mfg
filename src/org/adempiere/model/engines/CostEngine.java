@@ -373,12 +373,13 @@ public class CostEngine
 		return list;
 	}
 	
-	private MCostDetail getCostDetail(MPPCostCollector cc, int M_CostElement_ID)
+	private MCostDetail getCostDetail(MPPCostCollector cc, int M_CostElement_ID, int C_AcctSchema_ID)
 	{
 		final String whereClause = MCostDetail.COLUMNNAME_PP_Cost_Collector_ID+"=?"
-		+" AND "+MCostDetail.COLUMNNAME_M_CostElement_ID+"=?";
+		+" AND "+MCostDetail.COLUMNNAME_M_CostElement_ID+"=?"
+		+" AND "+MCostDetail.COLUMNNAME_C_AcctSchema_ID+"=?";
 		MCostDetail cd = new Query(cc.getCtx(), MCostDetail.Table_Name, whereClause, cc.get_TrxName())
-		.setParameters(new Object[]{cc.getPP_Cost_Collector_ID(), M_CostElement_ID})
+		.setParameters(new Object[]{cc.getPP_Cost_Collector_ID(), M_CostElement_ID, C_AcctSchema_ID})
 		.firstOnly();
 		return cd;
 	}
@@ -545,7 +546,7 @@ public class CostEngine
 		{
 			for (MCostElement element : getCostElements(cc.getCtx(), product, as))
 			{
-				final MCostDetail cd = getCostDetail(cc, element.getM_CostElement_ID());
+				final MCostDetail cd = getCostDetail(cc, element.getM_CostElement_ID(), as.getC_AcctSchema_ID());
 				if (cd == null)
 					continue;
 				//
