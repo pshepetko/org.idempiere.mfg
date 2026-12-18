@@ -280,6 +280,7 @@ public class CostEngine
 							amt,
 							qty,
 							model.getDescription(),
+							cc != null ? cc.getDateAcct() : mtrx.getMovementDate(), 0,
 							mtrx.get_TrxName());
 //					cd.setMovementDate(mtrx.getMovementDate());
 //					if (cost != null)
@@ -474,6 +475,7 @@ public class CostEngine
 						costs.negate(),
 						qty.negate(),
 						"", // Description,
+						cc.getDateAcct(), 0,
 						cc.get_TrxName());
 				cd.setPP_Cost_Collector_ID(cc.getPP_Cost_Collector_ID());
 				cd.saveEx();
